@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manas Kumar - Digital Services</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-glow: #818cf8;
+            --bg: #0f172a;
+            --card: rgba(30, 41, 59, 0.85);
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        body {
+            background: radial-gradient(circle at top left, #1e1b4b, #0f172a, #020617);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+            padding: 6px;
+        }
+
+        .rgb-screen-border {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            padding: 4px;
+            background: linear-gradient(90deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+            background-size: 400% 400%;
+            animation: rgbMove 6s linear infinite;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        @keyframes rgbMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            padding: 12px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-radius: 12px;
+            margin: 6px 6px 0 6px;
+        }
+        .header-brand { display: flex; align-items: center; gap: 10px; }
+        .header-logo { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-glow); background: #fff; }
+        .header-title { font-size: 18px; font-weight: bold; letter-spacing: 0.5px; background: linear-gradient(to right, #38bdf8, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .menu-btn, .search-btn { font-size: 22px; cursor: pointer; background: rgba(255,255,255,0.1); border: none; color: white; width: 38px; height: 38px; border-radius: 8px; transition: 0.2s; }
+        .menu-btn:hover, .search-btn:hover { background: var(--primary); }
+
+        .side-panel {
+            position: fixed; top: 0; left: -280px; width: 280px; height: 100%;
+            background: #1e293b; border-right: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 2px 0 20px rgba(0,0,0,0.6); transition: left 0.3s ease;
+            z-index: 200; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .side-panel.open { left: 0; }
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: none; z-index: 150; }
+        .overlay.active { display: block; }
+        .panel-links button {
+            display: block; width: 100%; text-align: left; padding: 12px 15px;
+            margin-bottom: 10px; background: rgba(255,255,255,0.06); color: white; border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 8px; font-size: 15px; cursor: pointer; font-weight: 500; transition: 0.2s;
+        }
+        .panel-links button:hover { background: var(--primary); transform: translateX(4px); }
+        .contact-box { background: rgba(99, 102, 241, 0.15); padding: 12px; border-radius: 8px; font-size: 13px; line-height: 1.6; border-left: 4px solid var(--primary-glow); }
+
+        .container { max-width: 600px; margin: 18px auto 70px auto; padding: 0 12px; }
+        .card {
+            background: var(--card);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 22px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            margin-bottom: 20px;
+        }
+        .hidden { display: none !important; }
+
+        label { font-size: 14px; color: #e2e8f0; font-weight: 500; }
+        input, textarea, select {
+            width: 100%; padding: 12px 14px; margin: 8px 0 16px;
+            background: rgba(15, 23, 42, 0.7); color: white;
+            border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; font-size: 15px; outline: none;
+        }
+        input:focus, textarea:focus, select:focus { border-color: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.35); }
+
+        .btn {
+            width: 100%; padding: 13px; border: none; border-radius: 10px;
+            font-size: 16px; font-weight: bold; color: white; cursor: pointer;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            transition: all 0.25s ease;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6); }
+        .btn-success { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35); }
+        .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 4px 15px rgba(239, 68, 68, 0.35); }
+        .btn-outline { background: transparent; border: 2px solid #818cf8; color: #c7d2fe; margin-top: 10px; box-shadow: none; }
+        .btn-processing { background: #334155; color: #fbbf24; cursor: not-allowed; box-shadow: none; border: 1px solid #fbbf24; }
+
+        .feature-list { list-style: none; margin-top: 12px; }
+        .feature-list li {
+            padding: 12px; background: rgba(255,255,255,0.05); margin-bottom: 10px;
+            border-radius: 10px; border-left: 4px solid #38bdf8; font-size: 14px; line-height: 1.5;
+        }
+        .plan-title { font-weight: bold; color: #7dd3fc; display: block; margin-bottom: 3px; }
+
+        .timer-bar {
+            background: rgba(245, 158, 11, 0.15); color: #fde68a; padding: 10px;
+            text-align: center; font-weight: bold; border-radius: 10px;
+            margin-bottom: 15px; border: 1px solid #f59e0b; font-size: 14px;
+        }
+
+        .qr-box {
+            text-align: center; padding: 18px; border: 2px dashed #38bdf8;
+            border-radius: 14px; margin: 15px 0; background: rgba(15, 23, 42, 0.85);
+        }
+        .qr-box img { width: 180px; height: 180px; margin-bottom: 12px; border-radius: 10px; background: white; padding: 6px; }
+        .upi-copy-row {
+            display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+            gap: 8px; margin-bottom: 12px;
+        }
+        .upi-pill {
+            display: inline-block; background: rgba(56, 189, 248, 0.15);
+            border: 1px solid #38bdf8; color: #7dd3fc; padding: 6px 14px;
+            border-radius: 20px; font-weight: bold; font-size: 15px;
+        }
+        .copy-upi-btn {
+            background: rgba(16, 185, 129, 0.18); border: 1px solid #10b981;
+            color: #6ee7b7; padding: 6px 14px; border-radius: 20px;
+            font-weight: bold; font-size: 13px; cursor: pointer; transition: 0.2s;
+        }
+        .copy-upi-btn:hover { background: #10b981; color: #052e16; }
+        .copy-upi-btn.copied { background: #10b981; color: #ffffff; }
+
+        .admin-toggle {
+            position: fixed; bottom: 16px; right: 16px;
+            background: linear-gradient(135deg, #0f172a, #334155); color: #38bdf8;
+            padding: 10px 16px; border: 1px solid #38bdf8; border-radius: 30px;
+            font-size: 13px; font-weight: bold; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6); z-index: 300;
+        }
+        .badge { padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; color: white; }
+        .badge-pending { background: #f59e0b; color: #111; }
+        .badge-approved { background: var(--success); }
+        .badge-rejected { background: var(--danger); }
+        .checkbox-group label { display: flex; align-items: center; gap: 10px; margin: 8px 0; cursor: pointer; font-size: 14px; }
+        .checkbox-group input { width: auto; margin: 0; transform: scale(1.2); }
+
+        .not-for-you-msg {
+            color: #f87171; background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444;
+            padding: 10px; border-radius: 8px; text-align: center; font-weight: bold; margin-top: 10px;
+        }
+        .logo-center { text-align: center; margin-bottom: 15px; }
+        .logo-center img { width: 72px; height: 72px; border-radius: 50%; border: 2px solid #38bdf8; background: white; object-fit: cover; }
+
+        /* Admin Password Modal */
+        .admin-modal-overlay {
+            position: fixed; inset: 0; background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(6px); z-index: 400;
+            display: flex; align-items: center; justify-content: center; padding: 16px;
+        }
+        .admin-modal-card {
+            width: 100%; max-width: 400px;
+            background: #1e293b; border: 1px solid #38bdf8;
+            border-radius: 16px; padding: 22px; box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+        }
+        .admin-error {
+            color: #fca5a5; background: rgba(239, 68, 68, 0.18);
+            border: 1px solid #ef4444; padding: 8px 12px; border-radius: 8px;
+            font-size: 13px; margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="rgb-screen-border"></div>
+
+    <!-- Admin Password Modal -->
+    <div id="admin-auth-modal" class="admin-modal-overlay hidden">
+        <div class="admin-modal-card">
+            <h3 style="color: #38bdf8; margin-bottom: 6px;">Admin Login</h3>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
+                Admin Control Panel खोलने के लिए पासवर्ड डालें।
+            </p>
+            <div id="admin-auth-error" class="admin-error hidden"></div>
+            <label for="admin-pass-input">Admin Password:</label>
+            <input type="password" id="admin-pass-input" placeholder="Password dalein..." onkeydown="if(event.key==='Enter') verifyAdminPassword()">
+            <button class="btn btn-success" onclick="verifyAdminPassword()">Unlock Admin Panel</button>
+            <button class="btn btn-outline" onclick="closeAdminModal()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header" class="hidden">
+        <button class="menu-btn" onclick="togglePanel()">&#9776;</button>
+        <div class="header-brand">
+            <img src="logo.png" onerror="this.src='https://ui-avatars.com/api/?name=MK&background=6366f1&color=fff&bold=true'" class="header-logo" alt="Manas Kumar Logo">
+            <div class="header-title">Manas Kumar</div>
+        </div>
+        <button class="search-btn" onclick="toggleSearch()">&#128269;</button>
+    </header>
+
+    <!-- Search Bar Dropdown -->
+    <div id="search-bar" class="container hidden" style="margin-bottom: 0;">
+        <div class="card">
+            <input type="text" id="search-input" placeholder="Search karein (jaise: Coding, Logo, Video, Photo)..." onkeyup="performSearch()">
+            <div id="search-result"></div>
+        </div>
+    </div>
+
+    <!-- Side Panel & Overlay -->
+    <div class="overlay" id="overlay" onclick="togglePanel()"></div>
+    <div class="side-panel" id="side-panel">
+        <div>
+            <h3 style="margin-bottom: 15px; color: #38bdf8;">Menu</h3>
+            <div class="panel-links">
+                <button onclick="showSection('home-section'); togglePanel();">Home</button>
+                <button onclick="showSection('sub-section'); togglePanel();">Subscription & Plans</button>
+                <button onclick="checkAccessAndOpenWork(); togglePanel();">Request Work / Dashboard</button>
+                <button onclick="openWhatsAppSupport()" style="color: #4ade80;">WhatsApp Help</button>
+                <button onclick="logoutUser()" style="color: #f87171;">Logout</button>
+            </div>
+        </div>
+        <div class="contact-box">
+            <strong>Contact Us:</strong><br>
+            Email 1: mk3034517@gmail.com<br>
+            Email 2: mk3034517@outlook.com<br>
+            WhatsApp: +91 9204650171
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 1. LOGIN SECTION -->
+        <div id="login-section" class="card">
+            <div class="logo-center">
+                <img src="logo.png" onerror="this.src='https://ui-avatars.com/api/?name=MK&background=6366f1&color=fff&bold=true'" alt="Manas Kumar Logo">
+                <h2 style="color: #38bdf8; margin-top: 10px;">Manas Kumar</h2>
+                <p style="font-size: 13px; color: var(--text-muted);">Account Banayein / Login</p>
+            </div>
+            <label>Apna Naam:</label>
+            <input type="text" id="user-name" placeholder="Naam likhein">
+            <label>Gmail:</label>
+            <input type="email" id="user-email" placeholder="example@gmail.com">
+            <label>Apna Password Banayein:</label>
+            <input type="password" id="user-pass" placeholder="Naya password dalein">
+            <button class="btn" onclick="handleLogin()">Done</button>
+        </div>
+
+        <!-- 2. HOME SECTION -->
+        <div id="home-section" class="card hidden">
+            <div id="user-timer-display" class="timer-bar hidden"></div>
+            <h1 style="text-align: center; color: #38bdf8;">Welcome, <span id="display-name">User</span>!</h1>
+            <p style="text-align: center; color: var(--text-muted); margin: 8px 0 20px;">Aapka swagat hai hamare digital platform par.</p>
+            
+            <button class="btn" onclick="showSection('sub-section')">Start</button>
+
+            <h3 style="margin-top: 25px; color: #e2e8f0;">Hamari Website Kya-Kya Kar Sakti Hai:</h3>
+            <ul class="feature-list">
+                <li><strong>1. Coding:</strong> Website, HTML aur custom coding solutions.</li>
+                <li><strong>2. Logo Design:</strong> Brand logo, banner aur thumbnail design.</li>
+                <li><strong>3. Video Generation:</strong> Reels, Shorts aur AI video creation.</li>
+                <li><strong>4. Photo Generation:</strong> Custom AI photos aur editing.</li>
+            </ul>
+        </div>
+
+        <!-- 3. SUBSCRIPTION & PAYMENT SECTION -->
+        <div id="sub-section" class="card hidden">
+            <h2 style="color: #38bdf8; margin-bottom: 8px;">Monthly Subscription & Payment</h2>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 15px;">Payment karne ke baad Done dabayein; Admin ke OK (Approve) karne ke baad aapko access milega.</p>
+            
+            <ul class="feature-list" style="margin-bottom: 18px;">
+                <li><span class="plan-title">Lower Plan (1 Month) — ₹200</span>20 Image + 5 Thumbnail</li>
+                <li><span class="plan-title">Starter Plan (1 Month) — ₹500</span>20 AI Video + 10 Thumbnail + 10 Photo</li>
+                <li><span class="plan-title">Normal Plan (1 Month) — ₹1000</span>30 AI Video + 40 Image + 2 Time Basic Coding</li>
+                <li><span class="plan-title">VIP Plan (1 Month) — ₹3000</span>50 AI Video + 60 Images + 4 Time Coding + UPI Option</li>
+                <li><span class="plan-title">Extreme Plan (1 Month) — ₹6000</span>70 AI Video + 80 Image + 10 Time Coding + WhatsApp Number + UPI Option + Password Lock</li>
+                <li><span class="plan-title">Mega Plan (1 Month) — ₹8000</span>100 AI Video + 100 Image + 100 Thumbnail + 100 Time All + VIP Coding + Best Format</li>
+            </ul>
+
+            <button class="btn" onclick="togglePaymentBox()">Pay Now</button>
+
+            <div id="payment-details" class="qr-box hidden">
+                <h4 style="margin-bottom: 10px; color: #e2e8f0;">Scan QR & Pay</h4>
+                <img src="qr.png" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=9204650171@fam%26pn=Manas%20Kumar'" alt="QR Code">
+                <br>
+                <div class="upi-copy-row">
+                    <div class="upi-pill">UPI ID: <span id="upi-id-text">9204650171@fam</span></div>
+                    <button type="button" id="copy-upi-btn" class="copy-upi-btn" onclick="copyUpiId()">Copy UPI</button>
+                </div>
+                <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Payment hone ke baad niche Plan aur Transaction ID dalein aur <strong>Done</strong> dabayein:</p>
+
+                <select id="plan-select">
+                    <option value="Lower - ₹200">Lower (1 Month) - ₹200</option>
+                    <option value="Starter - ₹500">Starter (1 Month) - ₹500</option>
+                    <option value="Normal - ₹1000">Normal (1 Month) - ₹1000</option>
+                    <option value="VIP - ₹3000">VIP (1 Month) - ₹3000</option>
+                    <option value="Extreme - ₹6000">Extreme (1 Month) - ₹6000</option>
+                    <option value="Mega - ₹8000">Mega (1 Month) - ₹8000</option>
+                </select>
+                
+                <input type="text" id="utr-input" placeholder="Transaction ID / UTR number likhein (optional)">
+                
+                <div id="done-btn-container">
+                    <button class="btn btn-success" onclick="submitPayment()">Done</button>
+                </div>
+            </div>
+
+            <div id="payment-status-msg" style="margin-top: 15px;"></div>
+
+            <div style="margin-top: 22px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1);">
+                <input type="text" id="promo-code" placeholder="Yahan code dalein...">
+                <p style="font-size: 13px; color: var(--text-muted); margin-top: -10px; margin-bottom: 10px;">
+                    For free enter code <strong>(not for every one)</strong>
+                </p>
+                <button class="btn btn-success" onclick="applyPromoCode()">Apply Code</button>
+            </div>
+        </div>
+
+        <!-- 4. USER WORK REQUEST & DOWNLOAD SECTION -->
+        <div id="work-section" class="card hidden">
+            <div id="work-timer-display" class="timer-bar hidden"></div>
+            <h2 style="color: #38bdf8; margin-bottom: 8px;">Apna Kaam Submit Karein</h2>
+            <p id="access-type-badge" style="margin-bottom: 15px; font-weight: bold; color: #34d399; font-size: 14px;"></p>
+
+            <label>Service Select Karein:</label>
+            <select id="user-service-select"></select>
+
+            <label>Description (Aapko kaisa kaam chahiye, detail me likhein):</label>
+            <textarea id="work-desc" rows="4" placeholder="Apni requirement yahan likhein..."></textarea>
+
+            <button class="btn" onclick="submitWorkRequest()">Submit Request</button>
+            <div id="not-for-you-alert" class="not-for-you-msg hidden">not for you</div>
+
+            <h3 style="margin-top: 25px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">Aapke Orders & Downloads:</h3>
+            <div id="user-orders-list" style="margin-top: 10px;"></div>
+        </div>
+
+        <!-- 5. ADMIN PANEL SECTION -->
+        <div id="admin-section" class="card hidden" style="border: 2px solid #38bdf8;">
+            <h2 style="color: #38bdf8; margin-bottom: 5px;">Admin Control Panel</h2>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 15px;">Yahan se payment approve/reject karein, services select karein aur orders bhejein.</p>
+
+            <div style="background: rgba(99, 102, 241, 0.15); padding: 12px; border-radius: 10px; margin-bottom: 20px; border: 1px solid rgba(99, 102, 241, 0.4);">
+                <h4>Secret Code Report (Code: mk16)</h4>
+                <p style="font-size: 13px; margin-top: 5px;">Kul <strong id="code-usage-count">0</strong> logon ne <strong>mk16</strong> code use kiya hai:</p>
+                <ul id="code-users-list" style="font-size: 13px; margin-left: 20px; margin-top: 6px; color: #cbd5e1;"></ul>
+            </div>
+
+            <h3>1. Payment Requests (Haa / Nahi)</h3>
+            <div id="admin-payments-list" style="margin: 10px 0 20px;"></div>
+
+            <h3>2. User Work Requests (Upload File)</h3>
+            <div id="admin-orders-list" style="margin-top: 10px;"></div>
+
+            <button class="btn btn-outline" onclick="exitAdminView()">Wapas User View Me Jayein</button>
+            <button class="btn btn-danger" style="margin-top: 10px;" onclick="lockAdminSession()">Admin Lock / Logout</button>
+        </div>
+    </div>
+
+    <button class="admin-toggle" onclick="toggleAdminView()">Admin Panel</button>
+
+    <script>
+        const ADMIN_WHATSAPP = "919204650171";
+        const ADMIN_PASSWORD = atob("bWFuYXNAcml0aWthQGRpdnlhbnNoMTY="); // manas@ritika@divyansh16
+        const allServices = [
+            "Coding",
+            "Logo",
+            "Video Generation",
+            "Photo Generation"
+        ];
+
+        let currentUser = JSON.parse(localStorage.getItem('mk_user')) || null;
+        let payments = JSON.parse(localStorage.getItem('mk_payments')) || [];
+        let orders = JSON.parse(localStorage.getItem('mk_orders')) || [];
+        let codeLogs = JSON.parse(localStorage.getItem('mk_code_logs')) || [];
+        let isAdminAuthenticated = sessionStorage.getItem('mk_admin_auth') === '1';
+        let timerInterval = null;
+
+        let touchStartX = 0;
+        document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+        document.addEventListener('touchend', e => {
+            let touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX < 50 && touchEndX - touchStartX > 70) {
+                document.getElementById('side-panel').classList.add('open');
+                document.getElementById('overlay').classList.add('active');
+            }
+            if (touchStartX - touchEndX > 70) {
+                document.getElementById('side-panel').classList.remove('open');
+                document.getElementById('overlay').classList.remove('active');
+            }
+        });
+
+        window.onload = function() {
+            if (currentUser) initLoggedInUser();
+            if (isAdminAuthenticated) renderAdminData();
+        };
+
+        // --- ADMIN PASSWORD LOCK ---
+        function openAdminModal() {
+            document.getElementById('admin-auth-error').classList.add('hidden');
+            document.getElementById('admin-pass-input').value = "";
+            document.getElementById('admin-auth-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('admin-pass-input').focus(), 50);
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-auth-modal').classList.add('hidden');
+        }
+
+        function verifyAdminPassword() {
+            const entered = document.getElementById('admin-pass-input').value;
+            const errBox = document.getElementById('admin-auth-error');
+
+            if (entered === ADMIN_PASSWORD) {
+                isAdminAuthenticated = true;
+                sessionStorage.setItem('mk_admin_auth', '1');
+                closeAdminModal();
+                renderAdminData();
+                showSection('admin-section');
+            } else {
+                errBox.innerText = "Galat Admin Password! Dobara try karein.";
+                errBox.classList.remove('hidden');
+            }
+        }
+
+        function exitAdminView() {
+            currentUser ? showSection('home-section') : showSection('login-section');
+        }
+
+        function lockAdminSession() {
+            isAdminAuthenticated = false;
+            sessionStorage.removeItem('mk_admin_auth');
+            exitAdminView();
+        }
+
+        // --- 1. LOGIN LOGIC ---
+        function handleLogin() {
+            const name = document.getElementById('user-name').value.trim();
+            const email = document.getElementById('user-email').value.trim();
+            const pass = document.getElementById('user-pass').value.trim();
+
+            if (!name || !email || !pass) {
+                alert("Kripya Naam, Gmail aur Password teeno bharein!");
+                return;
+            }
+
+            currentUser = {
+                name: name, email: email, pass: pass,
+                isFreeCode: false, expiryTime: null, allowedServices: []
+            };
+            saveUser();
+            initLoggedInUser();
+        }
+
+        function initLoggedInUser() {
+            document.getElementById('login-section').classList.add('hidden');
+            document.getElementById('main-header').classList.remove('hidden');
+            document.getElementById('display-name').innerText = currentUser.name;
+            showSection('home-section');
+            startSessionTimer();
+            checkPaymentStatus();
+        }
+
+        function logoutUser() {
+            clearInterval(timerInterval);
+            localStorage.removeItem('mk_user');
+            currentUser = null;
+            location.reload();
+        }
+
+        function saveUser() {
+            localStorage.setItem('mk_user', JSON.stringify(currentUser));
+        }
+
+        function openWhatsAppSupport() {
+            const msg = encodeURIComponent(`Hello Manas Kumar! Mera naam ${currentUser ? currentUser.name : 'User'} hai. Mujhe madad chahiye.`);
+            window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msg}`, '_blank');
+        }
+
+        function showSection(sectionId) {
+            if (sectionId === 'admin-section' && !isAdminAuthenticated) {
+                openAdminModal();
+                return;
+            }
+            ['login-section', 'home-section', 'sub-section', 'work-section', 'admin-section'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(sectionId).classList.remove('hidden');
+            if (sectionId === 'work-section') renderUserWorkSection();
+            if (sectionId === 'sub-section') checkPaymentStatus();
+            if (sectionId === 'admin-section') renderAdminData();
+        }
+
+        function togglePanel() {
+            document.getElementById('side-panel').classList.toggle('open');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+
+        function toggleSearch() {
+            document.getElementById('search-bar').classList.toggle('hidden');
+        }
+
+        function toggleAdminView() {
+            const adminSec = document.getElementById('admin-section');
+            if (!adminSec.classList.contains('hidden')) {
+                exitAdminView();
+                return;
+            }
+            if (isAdminAuthenticated) {
+                renderAdminData();
+                showSection('admin-section');
+            } else {
+                openAdminModal();
+            }
+        }
+
+        function performSearch() {
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            const resultDiv = document.getElementById('search-result');
+            if (!query) { resultDiv.innerHTML = ""; return; }
+
+            const found = allServices.filter(item => item.toLowerCase().includes(query));
+            if (found.length > 0) {
+                resultDiv.innerHTML = `<p style="color: #34d399; font-weight: bold;">Available:</p>` + 
+                    found.map(f => `<div style="padding: 8px; background: rgba(99,102,241,0.2); margin-top: 5px; border-radius: 6px;">${f}</div>`).join('');
+            } else {
+                resultDiv.innerHTML = `<p style="color: #f87171; font-weight: bold;">Not Found</p>`;
+            }
+        }
+
+        function togglePaymentBox() {
+            document.getElementById('payment-details').classList.toggle('hidden');
+            checkPaymentStatus();
+        }
+
+        function copyUpiId() {
+            const upiId = document.getElementById('upi-id-text').innerText.trim();
+            const btn = document.getElementById('copy-upi-btn');
+
+            const onSuccess = () => {
+                btn.innerText = "Copied!";
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.innerText = "Copy UPI";
+                    btn.classList.remove('copied');
+                }, 2000);
+            };
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(upiId).then(onSuccess).catch(() => fallbackCopy(upiId, onSuccess));
+            } else {
+                fallbackCopy(upiId, onSuccess);
+            }
+        }
+
+        function fallbackCopy(text, onSuccess) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                onSuccess();
+            } catch (e) {
+                alert("UPI ID: " + text);
+            }
+            document.body.removeChild(temp);
+        }
+
+        function applyPromoCode() {
+            const code = document.getElementById('promo-code').value.trim();
+            if (code === "mk16") {
+                currentUser.isFreeCode = true;
+                currentUser.expiryTime = null;
+                currentUser.allowedServices = [...allServices];
+                saveUser();
+
+                const now = new Date();
+                codeLogs.push({
+                    name: currentUser.name,
+                    email: currentUser.email,
+                    date: now.toLocaleDateString('en-IN'),
+                    time: now.toLocaleTimeString('en-IN')
+                });
+                localStorage.setItem('mk_code_logs', JSON.stringify(codeLogs));
+
+                alert("Code Verified! Aapke liye sabhi features bina permission aur timer ke unlock ho gaye hain.");
+                showSection('work-section');
+            } else {
+                alert("Galat code! Kripya sahi code dalein ya Pay Now par click karein.");
+            }
+        }
+
+        function submitPayment() {
+            const plan = document.getElementById('plan-select').value;
+            const utr = document.getElementById('utr-input').value.trim() || "Paid via UPI (No UTR entered)";
+            const newPayment = {
+                id: Date.now(),
+                userName: currentUser.name,
+                userEmail: currentUser.email,
+                plan: plan,
+                utr: utr,
+                status: 'pending',
+                issue: '',
+                allowedServices: []
+            };
+
+            payments.push(newPayment);
+            localStorage.setItem('mk_payments', JSON.stringify(payments));
+            checkPaymentStatus();
+            alert("Aapka request Admin ko bhej diya gaya hai! Abhi status 'Processing' hai.");
+        }
+
+        function checkPaymentStatus() {
+            if (!currentUser) return;
+            const statusDiv = document.getElementById('payment-status-msg');
+            const doneBtnContainer = document.getElementById('done-btn-container');
+            const userPayments = payments.filter(p => p.userEmail === currentUser.email);
+            const latest = userPayments[userPayments.length - 1];
+
+            if (!latest) {
+                statusDiv.innerHTML = "";
+                doneBtnContainer.innerHTML = `<button class="btn btn-success" onclick="submitPayment()">Done</button>`;
+                return;
+            }
+
+            if (latest.status === 'pending') {
+                doneBtnContainer.innerHTML = `<button class="btn btn-processing" disabled>&#9203; Processing...</button>`;
+                statusDiv.innerHTML = `<div class="timer-bar">Status: Processing... Admin ke permission ka intezar hai.</div>`;
+            } else if (latest.status === 'rejected') {
+                doneBtnContainer.innerHTML = `<button class="btn btn-success" onclick="submitPayment()">Done (Firse Bhejein)</button>`;
+                statusDiv.innerHTML = `<div style="background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #fecaca; padding: 12px; border-radius: 10px;">
+                    <strong>Payment Issue / Rejected!</strong><br>
+                    Admin Message: ${latest.issue}<br>
+                    <small>Sahi details daal kar firse Done button dabayein.</small>
+                </div>`;
+            } else if (latest.status === 'approved') {
+                doneBtnContainer.innerHTML = `<button class="btn btn-success" onclick="showSection('work-section')">Aage Badhein</button>`;
+                statusDiv.innerHTML = `<div style="background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; color: #a7f3d0; padding: 12px; border-radius: 10px;">
+                    <strong>Payment Approved!</strong> Admin ne aapko permission de di hai.<br>
+                    <button class="btn btn-success" style="margin-top: 10px;" onclick="showSection('work-section')">Aage Badhein (Kaam Bhejein)</button>
+                </div>`;
+            }
+        }
+
+        function checkAccessAndOpenWork() {
+            if (currentUser.isFreeCode || (currentUser.expiryTime && Date.now() < currentUser.expiryTime)) {
+                showSection('work-section');
+            } else {
+                alert("Pehle Payment karke Admin ki permission lein ya valid code dalein!");
+                showSection('sub-section');
+            }
+        }
+
+        function startSessionTimer() {
+            clearInterval(timerInterval);
+            if (currentUser.isFreeCode || !currentUser.expiryTime) {
+                document.getElementById('user-timer-display').classList.add('hidden');
+                document.getElementById('work-timer-display').classList.add('hidden');
+                return;
+            }
+
+            timerInterval = setInterval(() => {
+                const diff = currentUser.expiryTime - Date.now();
+                if (diff <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Aapka time khatam ho gaya hai! Dubara use karne ke liye fir se payment karein.");
+                    currentUser.expiryTime = null;
+                    currentUser.allowedServices = [];
+                    saveUser();
+                    logoutUser();
+                } else {
+                    const mins = Math.floor(diff / 60000);
+                    const secs = Math.floor((diff % 60000) / 1000);
+                    const text = `Remaining Time: ${mins}m ${secs}s`;
+                    const t1 = document.getElementById('user-timer-display');
+                    const t2 = document.getElementById('work-timer-display');
+                    t1.innerText = text; t1.classList.remove('hidden');
+                    t2.innerText = text; t2.classList.remove('hidden');
+                }
+            }, 1000);
+        }
+
+        function renderUserWorkSection() {
+            const badge = document.getElementById('access-type-badge');
+            const select = document.getElementById('user-service-select');
+            const notForYouAlert = document.getElementById('not-for-you-alert');
+            notForYouAlert.classList.add('hidden');
+            select.innerHTML = "";
+
+            if (currentUser.isFreeCode) {
+                badge.innerText = "VIP Free Access (Code: mk16) - Sabhi Services Available";
+                allServices.forEach(s => {
+                    select.innerHTML += `<option value="${s}">${s}</option>`;
+                });
+            } else if (currentUser.expiryTime && Date.now() < currentUser.expiryTime) {
+                badge.innerText = "Paid Access Active - Sirf Admin dwara chuni gayi services dikh rahi hain.";
+                currentUser.allowedServices.forEach(s => {
+                    select.innerHTML += `<option value="${s}">${s}</option>`;
+                });
+            } else {
+                showSection('sub-section');
+                return;
+            }
+
+            const listDiv = document.getElementById('user-orders-list');
+            const myOrders = orders.filter(o => o.userEmail === currentUser.email);
+            if (myOrders.length === 0) {
+                listDiv.innerHTML = "<p style='color: #94a3b8; font-size: 14px;'>Abhi tak koi order nahi bheja gaya hai.</p>";
+            } else {
+                listDiv.innerHTML = myOrders.map(o => `
+                    <div style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 10px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.1);">
+                        <strong>Service:</strong> ${o.service}<br>
+                        <span style="font-size: 13px; color: #cbd5e1;">${o.desc}</span><br>
+                        <div style="margin-top: 8px;">
+                            ${o.completedFile 
+                                ? `<span class="badge badge-approved">Taiyar Hai!</span> <a href="${o.completedFile}" download="${o.service}_Manas_Kumar" class="btn btn-success" style="display: inline-block; width: auto; padding: 6px 12px; font-size: 13px; text-decoration: none; margin-left: 10px;">Download Karein</a>` 
+                                : `<span class="badge badge-pending">Processing...</span>`
+                            }
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function submitWorkRequest() {
+            const service = document.getElementById('user-service-select').value;
+            const desc = document.getElementById('work-desc').value.trim();
+            const notForYouAlert = document.getElementById('not-for-you-alert');
+
+            if (!service || !desc) {
+                alert("Kripya service select karein aur description likhein!");
+                return;
+            }
+
+            if (!currentUser.isFreeCode) {
+                const descLower = desc.toLowerCase();
+                const forbiddenService = allServices.find(s => 
+                    !currentUser.allowedServices.includes(s) && 
+                    descLower.includes(s.toLowerCase().split(' ')[0])
+                );
+
+                if (forbiddenService || !currentUser.allowedServices.includes(service)) {
+                    notForYouAlert.classList.remove('hidden');
+                    return;
+                }
+            }
+
+            notForYouAlert.classList.add('hidden');
+
+            const newOrder = {
+                id: Date.now(),
+                userName: currentUser.name,
+                userEmail: currentUser.email,
+                service: service,
+                desc: desc,
+                completedFile: null
+            };
+
+            orders.push(newOrder);
+            localStorage.setItem('mk_orders', JSON.stringify(orders));
+            document.getElementById('work-desc').value = "";
+            renderUserWorkSection();
+
+            const waText = encodeURIComponent(
+                `*New Order - Manas Kumar*\n` +
+                `Naam: ${newOrder.userName}\n` +
+                `Email: ${newOrder.userEmail}\n` +
+                `Service: ${newOrder.service}\n` +
+                `Details: ${newOrder.desc}`
+            );
+            if (confirm("Request save ho gayi! Kya aap isse WhatsApp par Admin (+91 9204650171) ko bhi bhejna chahte hain?")) {
+                window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${waText}`, '_blank');
+            }
+        }
+
+        function renderAdminData() {
+            if (!isAdminAuthenticated) return;
+
+            document.getElementById('code-usage-count').innerText = codeLogs.length;
+            document.getElementById('code-users-list').innerHTML = codeLogs.map(c => 
+                `<li><strong>${c.name}</strong> | Gmail: ${c.email} | Kab: ${c.date} (${c.time})</li>`
+            ).join('') || "<li>Abhi tak kisi ne mk16 code use nahi kiya.</li>";
+
+            const payDiv = document.getElementById('admin-payments-list');
+            if (payments.length === 0) {
+                payDiv.innerHTML = "<p style='font-size: 14px; color: #94a3b8;'>Koi payment request nahi hai.</p>";
+            } else {
+                payDiv.innerHTML = payments.map((p, index) => `
+                    <div style="background: rgba(255,255,255,0.06); padding: 14px; border-radius: 10px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.1);">
+                        <strong>User:</strong> ${p.userName} (${p.userEmail})<br>
+                        <strong>Plan:</strong> ${p.plan || 'Not specified'}<br>
+                        <strong>UTR / Details:</strong> ${p.utr}<br>
+                        <strong>Status:</strong> <span class="badge badge-${p.status}">${p.status.toUpperCase()}</span>
+                        
+                        ${p.status === 'pending' ? `
+                            <div style="margin-top: 12px; background: rgba(15,23,42,0.8); padding: 12px; border-radius: 8px;">
+                                <label style="font-size: 13px; color: #38bdf8;">1. Time Set Karein (Minutes me):</label>
+                                <input type="number" id="time-set-${index}" value="30" min="1" style="padding: 8px; margin: 4px 0 10px;">
+                                
+                                <label style="font-size: 13px; color: #38bdf8;">2. User Kya-Kya Use Kar Payega (Tick Karein):</label>
+                                <div class="checkbox-group" id="services-chk-${index}">
+                                    ${allServices.map(s => `<label><input type="checkbox" value="${s}"> ${s}</label>`).join('')}
+                                </div>
+
+                                <div style="display: flex; gap: 10px; margin-top: 12px;">
+                                    <button class="btn btn-success" onclick="approvePayment(${index})">Haa (Approve)</button>
+                                    <button class="btn btn-danger" onclick="showRejectBox(${index})">Nahi (Issue Likhein)</button>
+                                </div>
+
+                                <div id="reject-box-${index}" class="hidden" style="margin-top: 10px;">
+                                    <input type="text" id="reject-reason-${index}" placeholder="Issue likhein (kyu reject kiya)...">
+                                    <button class="btn btn-danger" onclick="rejectPayment(${index})">Issue Bhejein</button>
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `).join('');
+            }
+
+            const ordDiv = document.getElementById('admin-orders-list');
+            if (orders.length === 0) {
+                ordDiv.innerHTML = "<p style='font-size: 14px; color: #94a3b8;'>Koi work request nahi aayi hai.</p>";
+            } else {
+                ordDiv.innerHTML = orders.map((o, index) => `
+                    <div style="background: rgba(255,255,255,0.06); padding: 14px; border-radius: 10px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.1);">
+                        <strong>From:</strong> ${o.userName} (${o.userEmail})<br>
+                        <strong>Service:</strong> ${o.service}<br>
+                        <strong>Description:</strong> ${o.desc}<br>
+                        ${o.completedFile 
+                            ? `<span class="badge badge-approved" style="margin-top: 8px; display: inline-block;">Uploaded & Sent</span>` 
+                            : `<div style="margin-top: 10px;">
+                                <input type="file" id="file-upload-${index}" style="margin: 5px 0;">
+                                <button class="btn btn-success" onclick="uploadCompletedWork(${index})">Banake Upload Karein</button>
+                               </div>`
+                        }
+                    </div>
+                `).join('');
+            }
+        }
+
+        function approvePayment(index) {
+            const mins = parseInt(document.getElementById(`time-set-${index}`).value) || 30;
+            const checkboxes = document.querySelectorAll(`#services-chk-${index} input:checked`);
+            const selectedServices = Array.from(checkboxes).map(cb => cb.value);
+
+            if (selectedServices.length === 0) {
+                alert("Kam se kam ek service select karein!");
+                return;
+            }
+
+            payments[index].status = 'approved';
+            payments[index].allowedServices = selectedServices;
+            localStorage.setItem('mk_payments', JSON.stringify(payments));
+
+            if (currentUser && currentUser.email === payments[index].userEmail) {
+                currentUser.isFreeCode = false;
+                currentUser.expiryTime = Date.now() + (mins * 60 * 1000);
+                currentUser.allowedServices = selectedServices;
+                saveUser();
+                startSessionTimer();
+            }
+
+            alert(`Approved! User ko sirf (${selectedServices.join(', ')}) ka option dikhega.`);
+            renderAdminData();
+        }
+
+        function showRejectBox(index) {
+            document.getElementById(`reject-box-${index}`).classList.remove('hidden');
+        }
+
+        function rejectPayment(index) {
+            const reason = document.getElementById(`reject-reason-${index}`).value.trim();
+            if (!reason) {
+                alert("Kripya issue likhein!");
+                return;
+            }
+            payments[index].status = 'rejected';
+            payments[index].issue = reason;
+            localStorage.setItem('mk_payments', JSON.stringify(payments));
+            alert("Issue user ko bhej diya gaya hai aur unka Done button wapis aa gaya hai.");
+            renderAdminData();
+        }
+
+        function uploadCompletedWork(index) {
+            const fileInput = document.getElementById(`file-upload-${index}`);
+            if (fileInput.files.length > 0) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    orders[index].completedFile = e.target.result;
+                    localStorage.setItem('mk_orders', JSON.stringify(orders));
+                    alert("File upload ho gayi! User ab download kar sakta hai.");
+                    renderAdminData();
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                const blob = new Blob([`Aapka kaam (${orders[index].service}) taiyar hai!\nDetails: ${orders[index].desc}`], { type: 'text/plain' });
+                orders[index].completedFile = URL.createObjectURL(blob);
+                localStorage.setItem('mk_orders', JSON.stringify(orders));
+                alert("Order complete mark kar diya gaya hai!");
+                renderAdminData();
+            }
+        }
+    </script>
+</body>
+</html>
