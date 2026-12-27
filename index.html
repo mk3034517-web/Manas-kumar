@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -52,21 +52,46 @@
             backdrop-filter: blur(10px);
             border-bottom: 1px solid rgba(255,255,255,0.1);
             color: white;
-            padding: 12px 18px;
+            padding: 12px 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
             position: sticky;
             top: 0;
             z-index: 100;
             border-radius: 12px;
             margin: 6px 6px 0 6px;
         }
-        .header-brand { display: flex; align-items: center; gap: 10px; }
-        .header-logo { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-glow); background: #fff; }
-        .header-title { font-size: 18px; font-weight: bold; letter-spacing: 0.5px; background: linear-gradient(to right, #38bdf8, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .menu-btn, .search-btn { font-size: 22px; cursor: pointer; background: rgba(255,255,255,0.1); border: none; color: white; width: 38px; height: 38px; border-radius: 8px; transition: 0.2s; }
-        .menu-btn:hover, .search-btn:hover { background: var(--primary); }
+        .header-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .header-logo { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-glow); background: #fff; flex-shrink: 0; }
+        .header-title { font-size: 17px; font-weight: bold; letter-spacing: 0.5px; background: linear-gradient(to right, #38bdf8, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .menu-btn, .search-btn, .lang-btn { cursor: pointer; background: rgba(255,255,255,0.1); border: none; color: white; height: 38px; border-radius: 8px; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; }
+        .menu-btn, .search-btn { font-size: 18px; width: 38px; }
+        .lang-btn { font-size: 13px; font-weight: 600; padding: 0 11px; width: auto; }
+        .menu-btn:hover, .search-btn:hover, .lang-btn:hover { background: var(--primary); }
+
+        .lang-wrap { position: relative; }
+        .lang-menu {
+            position: absolute; top: 44px; right: 0; width: 220px; max-height: 320px; overflow-y: auto;
+            background: #1e293b; border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.65);
+            padding: 6px; z-index: 260;
+        }
+        .lang-menu button {
+            width: 100%; text-align: left; padding: 9px 12px;
+            background: transparent; border: none; color: #f8fafc;
+            border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500;
+        }
+        .lang-menu button:hover, .lang-menu button.active { background: var(--primary); }
+
+        .login-lang-bar {
+            display: flex; justify-content: flex-end; margin-bottom: 10px;
+        }
+        .login-lang-select {
+            width: auto; max-width: 220px; margin: 0; padding: 7px 12px; font-size: 13px; border-radius: 8px;
+        }
 
         .side-panel {
             position: fixed; top: 0; left: -280px; width: 280px; height: 100%;
@@ -105,6 +130,23 @@
         }
         input:focus, textarea:focus, select:focus { border-color: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.35); }
 
+        .field-hint { font-size: 12px; color: var(--text-muted); margin-top: -10px; margin-bottom: 14px; }
+        .auth-msg {
+            padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 14px;
+            background: rgba(239, 68, 68, 0.18); border: 1px solid #ef4444; color: #fecaca;
+        }
+        .auth-msg.info {
+            background: rgba(56, 189, 248, 0.16); border-color: #38bdf8; color: #bae6fd;
+        }
+        .saved-accounts { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.12); }
+        .saved-chip {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+            color: #e2e8f0; padding: 6px 10px; border-radius: 20px; font-size: 12px;
+            margin: 4px 4px 0 0; cursor: pointer;
+        }
+        .saved-chip:hover { border-color: #38bdf8; }
+
         .btn {
             width: 100%; padding: 13px; border: none; border-radius: 10px;
             font-size: 16px; font-weight: bold; color: white; cursor: pointer;
@@ -116,42 +158,12 @@
         .btn-success { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35); }
         .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 4px 15px rgba(239, 68, 68, 0.35); }
         .btn-outline { background: transparent; border: 2px solid #818cf8; color: #c7d2fe; margin-top: 10px; box-shadow: none; }
-        .btn-processing { background: #334155; color: #fbbf24; cursor: not-allowed; box-shadow: none; border: 1px solid #fbbf24; }
 
         .feature-list { list-style: none; margin-top: 12px; }
         .feature-list li {
             padding: 12px; background: rgba(255,255,255,0.05); margin-bottom: 10px;
             border-radius: 10px; border-left: 4px solid #38bdf8; font-size: 14px; line-height: 1.5;
         }
-        .plan-title { font-weight: bold; color: #7dd3fc; display: block; margin-bottom: 3px; }
-
-        .timer-bar {
-            background: rgba(245, 158, 11, 0.15); color: #fde68a; padding: 10px;
-            text-align: center; font-weight: bold; border-radius: 10px;
-            margin-bottom: 15px; border: 1px solid #f59e0b; font-size: 14px;
-        }
-
-        .qr-box {
-            text-align: center; padding: 18px; border: 2px dashed #38bdf8;
-            border-radius: 14px; margin: 15px 0; background: rgba(15, 23, 42, 0.85);
-        }
-        .qr-box img { width: 180px; height: 180px; margin-bottom: 12px; border-radius: 10px; background: white; padding: 6px; }
-        .upi-copy-row {
-            display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
-            gap: 8px; margin-bottom: 12px;
-        }
-        .upi-pill {
-            display: inline-block; background: rgba(56, 189, 248, 0.15);
-            border: 1px solid #38bdf8; color: #7dd3fc; padding: 6px 14px;
-            border-radius: 20px; font-weight: bold; font-size: 15px;
-        }
-        .copy-upi-btn {
-            background: rgba(16, 185, 129, 0.18); border: 1px solid #10b981;
-            color: #6ee7b7; padding: 6px 14px; border-radius: 20px;
-            font-weight: bold; font-size: 13px; cursor: pointer; transition: 0.2s;
-        }
-        .copy-upi-btn:hover { background: #10b981; color: #052e16; }
-        .copy-upi-btn.copied { background: #10b981; color: #ffffff; }
 
         .admin-toggle {
             position: fixed; bottom: 16px; right: 16px;
@@ -163,18 +175,10 @@
         .badge { padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; color: white; }
         .badge-pending { background: #f59e0b; color: #111; }
         .badge-approved { background: var(--success); }
-        .badge-rejected { background: var(--danger); }
-        .checkbox-group label { display: flex; align-items: center; gap: 10px; margin: 8px 0; cursor: pointer; font-size: 14px; }
-        .checkbox-group input { width: auto; margin: 0; transform: scale(1.2); }
 
-        .not-for-you-msg {
-            color: #f87171; background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444;
-            padding: 10px; border-radius: 8px; text-align: center; font-weight: bold; margin-top: 10px;
-        }
         .logo-center { text-align: center; margin-bottom: 15px; }
         .logo-center img { width: 72px; height: 72px; border-radius: 50%; border: 2px solid #38bdf8; background: white; object-fit: cover; }
 
-        /* Admin Password Modal */
         .admin-modal-overlay {
             position: fixed; inset: 0; background: rgba(2, 6, 23, 0.85);
             backdrop-filter: blur(6px); z-index: 400;
@@ -199,32 +203,38 @@
     <!-- Admin Password Modal -->
     <div id="admin-auth-modal" class="admin-modal-overlay hidden">
         <div class="admin-modal-card">
-            <h3 style="color: #38bdf8; margin-bottom: 6px;">Admin Login</h3>
-            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
-                Admin Control Panel खोलने के लिए पासवर्ड डालें।
+            <h3 style="color: #38bdf8; margin-bottom: 6px;" data-i18n="admin_modal_title">Welcome</h3>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;" data-i18n="admin_modal_desc">
+                Enter password to continue.
             </p>
             <div id="admin-auth-error" class="admin-error hidden"></div>
-            <label for="admin-pass-input">Admin Password:</label>
-            <input type="password" id="admin-pass-input" placeholder="Password dalein..." onkeydown="if(event.key==='Enter') verifyAdminPassword()">
-            <button class="btn btn-success" onclick="verifyAdminPassword()">Unlock Admin Panel</button>
-            <button class="btn btn-outline" onclick="closeAdminModal()">Cancel</button>
+            <label for="admin-pass-input" data-i18n="password_label">Password:</label>
+            <input type="password" id="admin-pass-input" placeholder="Password..." onkeydown="if(event.key==='Enter') verifyAdminPassword()">
+            <button class="btn btn-success" onclick="verifyAdminPassword()" data-i18n="continue_btn">Continue</button>
+            <button class="btn btn-outline" onclick="closeAdminModal()" data-i18n="cancel_btn">Cancel</button>
         </div>
     </div>
 
     <!-- Header -->
     <header id="main-header" class="hidden">
-        <button class="menu-btn" onclick="togglePanel()">&#9776;</button>
+        <button class="menu-btn" onclick="togglePanel()" title="Menu">&#9776;</button>
         <div class="header-brand">
             <img src="logo.png" onerror="this.src='https://ui-avatars.com/api/?name=MK&background=6366f1&color=fff&bold=true'" class="header-logo" alt="Manas Kumar Logo">
             <div class="header-title">Manas Kumar</div>
         </div>
-        <button class="search-btn" onclick="toggleSearch()">&#128269;</button>
+        <div class="header-actions">
+            <div class="lang-wrap">
+                <button class="lang-btn" onclick="toggleLangMenu(event)" data-i18n="lang_label">Language</button>
+                <div id="lang-menu" class="lang-menu hidden"></div>
+            </div>
+            <button class="search-btn" onclick="toggleSearch()" title="Search">&#128269;</button>
+        </div>
     </header>
 
     <!-- Search Bar Dropdown -->
     <div id="search-bar" class="container hidden" style="margin-bottom: 0;">
         <div class="card">
-            <input type="text" id="search-input" placeholder="Search karein (jaise: Coding, Logo, Video, Photo)..." onkeyup="performSearch()">
+            <input type="text" id="search-input" data-i18n-placeholder="search_placeholder" placeholder="Search..." onkeyup="performSearch()">
             <div id="search-result"></div>
         </div>
     </div>
@@ -233,17 +243,16 @@
     <div class="overlay" id="overlay" onclick="togglePanel()"></div>
     <div class="side-panel" id="side-panel">
         <div>
-            <h3 style="margin-bottom: 15px; color: #38bdf8;">Menu</h3>
+            <h3 style="margin-bottom: 15px; color: #38bdf8;" data-i18n="menu_title">Menu</h3>
             <div class="panel-links">
-                <button onclick="showSection('home-section'); togglePanel();">Home</button>
-                <button onclick="showSection('sub-section'); togglePanel();">Subscription & Plans</button>
-                <button onclick="checkAccessAndOpenWork(); togglePanel();">Request Work / Dashboard</button>
-                <button onclick="openWhatsAppSupport()" style="color: #4ade80;">WhatsApp Help</button>
-                <button onclick="logoutUser()" style="color: #f87171;">Logout</button>
+                <button onclick="showSection('home-section'); togglePanel();" data-i18n="nav_home">Home</button>
+                <button onclick="showSection('work-section'); togglePanel();" data-i18n="nav_work">Request Work / Dashboard</button>
+                <button onclick="openWhatsAppSupport()" style="color: #4ade80;" data-i18n="nav_wa">WhatsApp Help</button>
+                <button onclick="logoutUser()" style="color: #f87171;" data-i18n="nav_logout">Logout</button>
             </div>
         </div>
         <div class="contact-box">
-            <strong>Contact Us:</strong><br>
+            <strong data-i18n="contact_title">Contact Us:</strong><br>
             Email 1: mk3034517@gmail.com<br>
             Email 2: mk3034517@outlook.com<br>
             WhatsApp: +91 9204650171
@@ -253,136 +262,86 @@
     <div class="container">
         <!-- 1. LOGIN SECTION -->
         <div id="login-section" class="card">
+            <div class="login-lang-bar">
+                <select id="login-lang-select" class="login-lang-select" onchange="setLanguage(this.value)" aria-label="Language"></select>
+            </div>
             <div class="logo-center">
                 <img src="logo.png" onerror="this.src='https://ui-avatars.com/api/?name=MK&background=6366f1&color=fff&bold=true'" alt="Manas Kumar Logo">
                 <h2 style="color: #38bdf8; margin-top: 10px;">Manas Kumar</h2>
-                <p style="font-size: 13px; color: var(--text-muted);">Account Banayein / Login</p>
+                <p style="font-size: 13px; color: var(--text-muted);" data-i18n="login_subtitle">Create Account / Login</p>
             </div>
-            <label>Apna Naam:</label>
-            <input type="text" id="user-name" placeholder="Naam likhein">
-            <label>Gmail:</label>
-            <input type="email" id="user-email" placeholder="example@gmail.com">
-            <label>Apna Password Banayein:</label>
-            <input type="password" id="user-pass" placeholder="Naya password dalein">
-            <button class="btn" onclick="handleLogin()">Done</button>
+
+            <div id="login-auth-msg" class="auth-msg hidden"></div>
+
+            <label for="user-name" data-i18n="name_label">Your Name:</label>
+            <input type="text" id="user-name" data-i18n-placeholder="name_placeholder" placeholder="Enter name">
+
+            <label for="user-email" data-i18n="email_label">Gmail:</label>
+            <input type="email" id="user-email" placeholder="example@gmail.com" oninput="onEmailInputChange()">
+            <div class="field-hint" data-i18n="email_hint">Gmail username must be 8 to 16 characters (@gmail.com only).</div>
+
+            <label for="user-pass" data-i18n="password_label">Password:</label>
+            <input type="password" id="user-pass" data-i18n-placeholder="pass_placeholder" placeholder="Enter password">
+
+            <button class="btn" onclick="handleLogin()" data-i18n="done_btn">Done</button>
+
+            <div id="saved-accounts-box" class="saved-accounts hidden">
+                <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 6px;" data-i18n="saved_gmail_label">Saved Gmail Accounts:</div>
+                <div id="saved-accounts-list"></div>
+            </div>
         </div>
 
         <!-- 2. HOME SECTION -->
         <div id="home-section" class="card hidden">
-            <div id="user-timer-display" class="timer-bar hidden"></div>
-            <h1 style="text-align: center; color: #38bdf8;">Welcome, <span id="display-name">User</span>!</h1>
-            <p style="text-align: center; color: var(--text-muted); margin: 8px 0 20px;">Aapka swagat hai hamare digital platform par.</p>
+            <h1 style="text-align: center; color: #38bdf8;"><span data-i18n="welcome_prefix">Welcome,</span> <span id="display-name">User</span>!</h1>
+            <p style="text-align: center; color: var(--text-muted); margin: 8px 0 20px;" data-i18n="welcome_sub">Welcome to our digital platform.</p>
             
-            <button class="btn" onclick="showSection('sub-section')">Start</button>
+            <button class="btn" onclick="showSection('work-section')" data-i18n="start_btn">Start</button>
 
-            <h3 style="margin-top: 25px; color: #e2e8f0;">Hamari Website Kya-Kya Kar Sakti Hai:</h3>
+            <h3 style="margin-top: 25px; color: #e2e8f0;" data-i18n="features_heading">What Our Website Can Do:</h3>
             <ul class="feature-list">
-                <li><strong>1. Coding:</strong> Website, HTML aur custom coding solutions.</li>
-                <li><strong>2. Logo Design:</strong> Brand logo, banner aur thumbnail design.</li>
-                <li><strong>3. Video Generation:</strong> Reels, Shorts aur AI video creation.</li>
-                <li><strong>4. Photo Generation:</strong> Custom AI photos aur editing.</li>
+                <li><strong data-i18n="feat_1_title">1. Coding:</strong> <span data-i18n="feat_1_desc">Websites, HTML, and custom coding solutions.</span></li>
+                <li><strong data-i18n="feat_2_title">2. Logo Design:</strong> <span data-i18n="feat_2_desc">Brand logos, banners, and thumbnail design.</span></li>
+                <li><strong data-i18n="feat_3_title">3. Video Generation:</strong> <span data-i18n="feat_3_desc">Reels, Shorts, and AI video creation.</span></li>
+                <li><strong data-i18n="feat_4_title">4. Photo Generation:</strong> <span data-i18n="feat_4_desc">Custom AI photos and editing.</span></li>
             </ul>
         </div>
 
-        <!-- 3. SUBSCRIPTION & PAYMENT SECTION -->
-        <div id="sub-section" class="card hidden">
-            <h2 style="color: #38bdf8; margin-bottom: 8px;">Monthly Subscription & Payment</h2>
-            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 15px;">Payment karne ke baad Done dabayein; Admin ke OK (Approve) karne ke baad aapko access milega.</p>
-            
-            <ul class="feature-list" style="margin-bottom: 18px;">
-                <li><span class="plan-title">Lower Plan (1 Month) — ₹200</span>20 Image + 5 Thumbnail</li>
-                <li><span class="plan-title">Starter Plan (1 Month) — ₹500</span>20 AI Video + 10 Thumbnail + 10 Photo</li>
-                <li><span class="plan-title">Normal Plan (1 Month) — ₹1000</span>30 AI Video + 40 Image + 2 Time Basic Coding</li>
-                <li><span class="plan-title">VIP Plan (1 Month) — ₹3000</span>50 AI Video + 60 Images + 4 Time Coding + UPI Option</li>
-                <li><span class="plan-title">Extreme Plan (1 Month) — ₹6000</span>70 AI Video + 80 Image + 10 Time Coding + WhatsApp Number + UPI Option + Password Lock</li>
-                <li><span class="plan-title">Mega Plan (1 Month) — ₹8000</span>100 AI Video + 100 Image + 100 Thumbnail + 100 Time All + VIP Coding + Best Format</li>
-            </ul>
-
-            <button class="btn" onclick="togglePaymentBox()">Pay Now</button>
-
-            <div id="payment-details" class="qr-box hidden">
-                <h4 style="margin-bottom: 10px; color: #e2e8f0;">Scan QR & Pay</h4>
-                <img src="qr.png" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=9204650171@fam%26pn=Manas%20Kumar'" alt="QR Code">
-                <br>
-                <div class="upi-copy-row">
-                    <div class="upi-pill">UPI ID: <span id="upi-id-text">9204650171@fam</span></div>
-                    <button type="button" id="copy-upi-btn" class="copy-upi-btn" onclick="copyUpiId()">Copy UPI</button>
-                </div>
-                <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;">Payment hone ke baad niche Plan aur Transaction ID dalein aur <strong>Done</strong> dabayein:</p>
-
-                <select id="plan-select">
-                    <option value="Lower - ₹200">Lower (1 Month) - ₹200</option>
-                    <option value="Starter - ₹500">Starter (1 Month) - ₹500</option>
-                    <option value="Normal - ₹1000">Normal (1 Month) - ₹1000</option>
-                    <option value="VIP - ₹3000">VIP (1 Month) - ₹3000</option>
-                    <option value="Extreme - ₹6000">Extreme (1 Month) - ₹6000</option>
-                    <option value="Mega - ₹8000">Mega (1 Month) - ₹8000</option>
-                </select>
-                
-                <input type="text" id="utr-input" placeholder="Transaction ID / UTR number likhein (optional)">
-                
-                <div id="done-btn-container">
-                    <button class="btn btn-success" onclick="submitPayment()">Done</button>
-                </div>
-            </div>
-
-            <div id="payment-status-msg" style="margin-top: 15px;"></div>
-
-            <div style="margin-top: 22px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1);">
-                <input type="text" id="promo-code" placeholder="Yahan code dalein...">
-                <p style="font-size: 13px; color: var(--text-muted); margin-top: -10px; margin-bottom: 10px;">
-                    For free enter code <strong>(not for every one)</strong>
-                </p>
-                <button class="btn btn-success" onclick="applyPromoCode()">Apply Code</button>
-            </div>
-        </div>
-
-        <!-- 4. USER WORK REQUEST & DOWNLOAD SECTION -->
+        <!-- 3. USER WORK REQUEST & DOWNLOAD SECTION -->
         <div id="work-section" class="card hidden">
-            <div id="work-timer-display" class="timer-bar hidden"></div>
-            <h2 style="color: #38bdf8; margin-bottom: 8px;">Apna Kaam Submit Karein</h2>
-            <p id="access-type-badge" style="margin-bottom: 15px; font-weight: bold; color: #34d399; font-size: 14px;"></p>
+            <h2 style="color: #38bdf8; margin-bottom: 8px;" data-i18n="work_heading">Submit Your Work</h2>
+            <p style="margin-bottom: 15px; font-weight: bold; color: #34d399; font-size: 14px;" data-i18n="services_avail">All Services Available</p>
 
-            <label>Service Select Karein:</label>
+            <label for="user-service-select" data-i18n="service_select_label">Select Service:</label>
             <select id="user-service-select"></select>
 
-            <label>Description (Aapko kaisa kaam chahiye, detail me likhein):</label>
-            <textarea id="work-desc" rows="4" placeholder="Apni requirement yahan likhein..."></textarea>
+            <label for="work-desc" data-i18n="desc_label">Description:</label>
+            <textarea id="work-desc" rows="4" data-i18n-placeholder="desc_placeholder" placeholder="Write your requirement in detail..."></textarea>
 
-            <button class="btn" onclick="submitWorkRequest()">Submit Request</button>
-            <div id="not-for-you-alert" class="not-for-you-msg hidden">not for you</div>
+            <button class="btn" onclick="submitWorkRequest()" data-i18n="submit_req_btn">Submit Request</button>
 
-            <h3 style="margin-top: 25px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">Aapke Orders & Downloads:</h3>
+            <h3 style="margin-top: 25px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;" data-i18n="orders_heading">Your Orders & Downloads:</h3>
             <div id="user-orders-list" style="margin-top: 10px;"></div>
         </div>
 
-        <!-- 5. ADMIN PANEL SECTION -->
+        <!-- 4. ADMIN PANEL SECTION -->
         <div id="admin-section" class="card hidden" style="border: 2px solid #38bdf8;">
-            <h2 style="color: #38bdf8; margin-bottom: 5px;">Admin Control Panel</h2>
-            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 15px;">Yahan se payment approve/reject karein, services select karein aur orders bhejein.</p>
+            <h2 style="color: #38bdf8; margin-bottom: 5px;" data-i18n="admin_modal_title">Welcome</h2>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 15px;" data-i18n="admin_sub">Upload completed order files here.</p>
 
-            <div style="background: rgba(99, 102, 241, 0.15); padding: 12px; border-radius: 10px; margin-bottom: 20px; border: 1px solid rgba(99, 102, 241, 0.4);">
-                <h4>Secret Code Report (Code: mk16)</h4>
-                <p style="font-size: 13px; margin-top: 5px;">Kul <strong id="code-usage-count">0</strong> logon ne <strong>mk16</strong> code use kiya hai:</p>
-                <ul id="code-users-list" style="font-size: 13px; margin-left: 20px; margin-top: 6px; color: #cbd5e1;"></ul>
-            </div>
-
-            <h3>1. Payment Requests (Haa / Nahi)</h3>
-            <div id="admin-payments-list" style="margin: 10px 0 20px;"></div>
-
-            <h3>2. User Work Requests (Upload File)</h3>
+            <h3 data-i18n="admin_orders_title">User Work Requests (Upload File)</h3>
             <div id="admin-orders-list" style="margin-top: 10px;"></div>
 
-            <button class="btn btn-outline" onclick="exitAdminView()">Wapas User View Me Jayein</button>
-            <button class="btn btn-danger" style="margin-top: 10px;" onclick="lockAdminSession()">Admin Lock / Logout</button>
+            <button class="btn btn-outline" onclick="exitAdminView()" data-i18n="back_user_btn">Back to User View</button>
+            <button class="btn btn-danger" style="margin-top: 10px;" onclick="lockAdminSession()" data-i18n="lock_btn">Lock / Logout</button>
         </div>
     </div>
 
-    <button class="admin-toggle" onclick="toggleAdminView()">Admin Panel</button>
+    <button class="admin-toggle" onclick="toggleAdminView()" data-i18n="ad_btn">Ad • Welcome</button>
 
     <script>
         const ADMIN_WHATSAPP = "919204650171";
-        const ADMIN_PASSWORD = atob("bWFuYXNAcml0aWthQGRpdnlhbnNoMTY="); // manas@ritika@divyansh16
+        const ADMIN_PASSWORD = atob("bWFuYXNAcml0aWthQGRpdnlhbnNoMTY=");
         const allServices = [
             "Coding",
             "Logo",
@@ -390,12 +349,309 @@
             "Photo Generation"
         ];
 
+        const WORLD_LANGUAGES = [
+            { code: "en", name: "English", rtl: false },
+            { code: "hi", name: "हिंदी (Hindi)", rtl: false },
+            { code: "hinglish", name: "Hinglish", rtl: false },
+            { code: "ur", name: "اردو (Urdu)", rtl: true },
+            { code: "ar", name: "العربية (Arabic)", rtl: true },
+            { code: "bn", name: "বাংলা (Bengali)", rtl: false },
+            { code: "pa", name: "ਪੰਜਾਬੀ (Punjabi)", rtl: false },
+            { code: "mr", name: "मराठी (Marathi)", rtl: false },
+            { code: "gu", name: "ગુજરાતી (Gujarati)", rtl: false },
+            { code: "ta", name: "தமிழ் (Tamil)", rtl: false },
+            { code: "te", name: "తెలుగు (Telugu)", rtl: false },
+            { code: "kn", name: "ಕನ್ನಡ (Kannada)", rtl: false },
+            { code: "ml", name: "മലയാളം (Malayalam)", rtl: false },
+            { code: "es", name: "Español (Spanish)", rtl: false },
+            { code: "fr", name: "Français (French)", rtl: false },
+            { code: "de", name: "Deutsch (German)", rtl: false },
+            { code: "pt", name: "Português (Portuguese)", rtl: false },
+            { code: "ru", name: "Русский (Russian)", rtl: false },
+            { code: "zh", name: "中文 (Chinese)", rtl: false },
+            { code: "ja", name: "日本語 (Japanese)", rtl: false },
+            { code: "ko", name: "한국어 (Korean)", rtl: false },
+            { code: "tr", name: "Türkçe (Turkish)", rtl: false },
+            { code: "fa", name: "فارسی (Persian)", rtl: true },
+            { code: "id", name: "Bahasa Indonesia", rtl: false },
+            { code: "vi", name: "Tiếng Việt", rtl: false },
+            { code: "th", name: "ไทย (Thai)", rtl: false },
+            { code: "it", name: "Italiano (Italian)", rtl: false },
+            { code: "nl", name: "Nederlands (Dutch)", rtl: false },
+            { code: "pl", name: "Polski (Polish)", rtl: false },
+            { code: "uk", name: "Українська (Ukrainian)", rtl: false },
+            { code: "sw", name: "Kiswahili", rtl: false },
+            { code: "he", name: "עברית (Hebrew)", rtl: true }
+        ];
+
+        const I18N = {
+            en: {
+                lang_label: "Language",
+                login_subtitle: "Create Account / Login",
+                name_label: "Your Name:",
+                name_placeholder: "Enter name",
+                email_label: "Gmail:",
+                email_hint: "Gmail username must be 8 to 16 characters (@gmail.com only).",
+                password_label: "Password:",
+                pass_placeholder: "Enter password",
+                done_btn: "Done",
+                saved_gmail_label: "Saved Gmail Accounts:",
+                welcome_prefix: "Welcome,",
+                welcome_sub: "Welcome to our digital platform.",
+                start_btn: "Start",
+                features_heading: "What Our Website Can Do:",
+                feat_1_title: "1. Coding:",
+                feat_1_desc: "Websites, HTML, and custom coding solutions.",
+                feat_2_title: "2. Logo Design:",
+                feat_2_desc: "Brand logos, banners, and thumbnail design.",
+                feat_3_title: "3. Video Generation:",
+                feat_3_desc: "Reels, Shorts, and AI video creation.",
+                feat_4_title: "4. Photo Generation:",
+                feat_4_desc: "Custom AI photos and editing.",
+                work_heading: "Submit Your Work",
+                services_avail: "All Services Available",
+                service_select_label: "Select Service:",
+                desc_label: "Description:",
+                desc_placeholder: "Write your requirement in detail...",
+                submit_req_btn: "Submit Request",
+                orders_heading: "Your Orders & Downloads:",
+                menu_title: "Menu",
+                nav_home: "Home",
+                nav_work: "Request Work / Dashboard",
+                nav_wa: "WhatsApp Help",
+                nav_logout: "Logout",
+                contact_title: "Contact Us:",
+                search_placeholder: "Search (Coding, Logo, Video, Photo)...",
+                ad_btn: "Ad • Welcome",
+                admin_modal_title: "Welcome",
+                admin_modal_desc: "Enter password to continue.",
+                continue_btn: "Continue",
+                cancel_btn: "Cancel",
+                admin_sub: "Upload completed order files here.",
+                admin_orders_title: "User Work Requests (Upload File)",
+                back_user_btn: "Back to User View",
+                lock_btn: "Lock / Logout",
+                err_fields: "Please fill Name, Gmail, and Password.",
+                err_gmail_domain: "Please enter a valid @gmail.com address.",
+                err_gmail_len: "Gmail ID must be between 8 and 16 characters.",
+                err_wrong_pass: "Wrong password for this Gmail! Enter the saved password to continue.",
+                info_existing_gmail: "This Gmail is already saved — enter its original password to log in."
+            },
+            hi: {
+                lang_label: "Language",
+                login_subtitle: "अकाउंट बनाएं / लॉगिन",
+                name_label: "अपना नाम:",
+                name_placeholder: "नाम लिखें",
+                email_label: "Gmail:",
+                email_hint: "Gmail ID 8 से 16 अक्षरों के बीच होनी चाहिए (केवल @gmail.com)।",
+                password_label: "पासवर्ड:",
+                pass_placeholder: "पासवर्ड डालें",
+                done_btn: "Done",
+                saved_gmail_label: "सेव किए गए Gmail अकाउंट:",
+                welcome_prefix: "स्वागत है,",
+                welcome_sub: "हमारे डिजिटल प्लेटफॉर्म पर आपका स्वागत है।",
+                start_btn: "Start",
+                features_heading: "हमारी वेबसाइट क्या-क्या कर सकती है:",
+                feat_1_title: "1. Coding:",
+                feat_1_desc: "वेबसाइट, HTML और कस्टम कोडिंग सॉल्यूशंस।",
+                feat_2_title: "2. Logo Design:",
+                feat_2_desc: "ब्रांड लोगो, बैनर और थंबनेल डिज़ाइन।",
+                feat_3_title: "3. Video Generation:",
+                feat_3_desc: "Reels, Shorts और AI वीडियो निर्माण।",
+                feat_4_title: "4. Photo Generation:",
+                feat_4_desc: "कस्टम AI फ़ोटो और एडिटिंग।",
+                work_heading: "अपना काम सबमिट करें",
+                services_avail: "सभी सर्विसेज़ उपलब्ध हैं",
+                service_select_label: "सर्विस चुनें:",
+                desc_label: "विवरण (Description):",
+                desc_placeholder: "अपनी ज़रूरत विस्तार से लिखें...",
+                submit_req_btn: "Submit Request",
+                orders_heading: "आपके ऑर्डर्स और डाउनलोड्स:",
+                menu_title: "मेनू",
+                nav_home: "होम",
+                nav_work: "वर्क रिक्वेस्ट / डैशबोर्ड",
+                nav_wa: "WhatsApp सहायता",
+                nav_logout: "लॉगआउट",
+                contact_title: "संपर्क करें:",
+                search_placeholder: "खोजें (Coding, Logo, Video, Photo)...",
+                ad_btn: "Ad • Welcome",
+                admin_modal_title: "Welcome",
+                admin_modal_desc: "आगे बढ़ने के लिए पासवर्ड डालें।",
+                continue_btn: "Continue",
+                cancel_btn: "Cancel",
+                admin_sub: "यहाँ से ऑर्डर्स की फ़ाइलें अपलोड करें।",
+                admin_orders_title: "यूज़र वर्क रिक्वेस्ट्स (फ़ाइल अपलोड)",
+                back_user_btn: "वापस यूज़र व्यू में जाएं",
+                lock_btn: "Lock / Logout",
+                err_fields: "कृपया नाम, Gmail और पासवर्ड तीनों भरें।",
+                err_gmail_domain: "कृपया वैध Gmail ID डालें (उदाहरण: name@gmail.com)।",
+                err_gmail_len: "Gmail का नाम 8 से 16 अक्षरों के बीच होना चाहिए।",
+                err_wrong_pass: "इस Gmail के लिए यह पासवर्ड गलत है! सही पासवर्ड डालें।",
+                info_existing_gmail: "यह Gmail पहले से सेव है — लॉगिन करने के लिए इसका पुराना पासवर्ड डालें।"
+            },
+            hinglish: {
+                lang_label: "Language",
+                login_subtitle: "Account Banayein / Login",
+                name_label: "Apna Naam:",
+                name_placeholder: "Naam likhein",
+                email_label: "Gmail:",
+                email_hint: "Gmail ID 8 se 16 characters ke beech honi chahiye (sirf @gmail.com).",
+                password_label: "Password:",
+                pass_placeholder: "Password dalein",
+                done_btn: "Done",
+                saved_gmail_label: "Saved Gmail Accounts:",
+                welcome_prefix: "Welcome,",
+                welcome_sub: "Aapka swagat hai hamare digital platform par.",
+                start_btn: "Start",
+                features_heading: "Hamari Website Kya-Kya Kar Sakti Hai:",
+                feat_1_title: "1. Coding:",
+                feat_1_desc: "Website, HTML aur custom coding solutions.",
+                feat_2_title: "2. Logo Design:",
+                feat_2_desc: "Brand logo, banner aur thumbnail design.",
+                feat_3_title: "3. Video Generation:",
+                feat_3_desc: "Reels, Shorts aur AI video creation.",
+                feat_4_title: "4. Photo Generation:",
+                feat_4_desc: "Custom AI photos aur editing.",
+                work_heading: "Apna Kaam Submit Karein",
+                services_avail: "Sabhi Services Available",
+                service_select_label: "Service Select Karein:",
+                desc_label: "Description:",
+                desc_placeholder: "Apni requirement detail me likhein...",
+                submit_req_btn: "Submit Request",
+                orders_heading: "Aapke Orders & Downloads:",
+                menu_title: "Menu",
+                nav_home: "Home",
+                nav_work: "Request Work / Dashboard",
+                nav_wa: "WhatsApp Help",
+                nav_logout: "Logout",
+                contact_title: "Contact Us:",
+                search_placeholder: "Search karein (Coding, Logo, Video, Photo)...",
+                ad_btn: "Ad • Welcome",
+                admin_modal_title: "Welcome",
+                admin_modal_desc: "Aage badhne ke liye password dalein.",
+                continue_btn: "Continue",
+                cancel_btn: "Cancel",
+                admin_sub: "Yahan se orders ke files upload karein.",
+                admin_orders_title: "User Work Requests (Upload File)",
+                back_user_btn: "Wapas User View Me Jayein",
+                lock_btn: "Lock / Logout",
+                err_fields: "Kripya Naam, Gmail aur Password teeno bharein!",
+                err_gmail_domain: "Valid @gmail.com ID dalein.",
+                err_gmail_len: "Gmail ID 8 se 16 characters ke beech honi chahiye.",
+                err_wrong_pass: "Is Gmail ke liye password galat hai! Wahi password dalein.",
+                info_existing_gmail: "Yeh Gmail pehle se save hai — dubara login ke liye wahi password dalein."
+            },
+            ur: {
+                lang_label: "Language",
+                login_subtitle: "اکاؤنٹ بنائیں / لاگ ان",
+                name_label: "آپ کا نام:",
+                name_placeholder: "نام لکھیں",
+                email_label: "Gmail:",
+                email_hint: "Gmail ID 8 سے 16 حروف کے درمیان ہونی چاہیے (صرف @gmail.com)۔",
+                password_label: "پاس ورڈ:",
+                pass_placeholder: "پاس ورڈ درج کریں",
+                done_btn: "Done",
+                saved_gmail_label: "محفوظ شدہ Gmail اکاؤنٹس:",
+                welcome_prefix: "خوش آمدید،",
+                welcome_sub: "ہمارے ڈیجیٹل پلیٹ فارم پر آپ کا استقبال ہے۔",
+                start_btn: "Start",
+                features_heading: "ہماری ویب سائٹ کیا کیا کر سکتی ہے:",
+                feat_1_title: "1. Coding:",
+                feat_1_desc: "ویب سائٹ، HTML اور کسٹم کوڈنگ حل۔",
+                feat_2_title: "2. Logo Design:",
+                feat_2_desc: "برانڈ لوگو، بینر اور تھمب نیل ڈیزائن۔",
+                feat_3_title: "3. Video Generation:",
+                feat_3_desc: "Reels، Shorts اور AI ویڈیو تیاری۔",
+                feat_4_title: "4. Photo Generation:",
+                feat_4_desc: "کسٹم AI تصاویر اور ایڈیٹنگ۔",
+                work_heading: "اپنا کام جمع کرائیں",
+                services_avail: "تمام سروسز دستیاب ہیں",
+                service_select_label: "سروس منتخب کریں:",
+                desc_label: "تفصیل (Description):",
+                desc_placeholder: "اپنی ضرورت تفصیل سے لکھیں...",
+                submit_req_btn: "Submit Request",
+                orders_heading: "آپ کے آرڈرز اور ڈاؤن لوڈز:",
+                menu_title: "مینو",
+                nav_home: "ہوم",
+                nav_work: "ورک ریکویسٹ / ڈیش بورڈ",
+                nav_wa: "WhatsApp مدد",
+                nav_logout: "لاگ آؤٹ",
+                contact_title: "رابطہ کریں:",
+                search_placeholder: "تلاش کریں (Coding, Logo, Video, Photo)...",
+                ad_btn: "Ad • Welcome",
+                admin_modal_title: "Welcome",
+                admin_modal_desc: "آگے بڑھنے کے لیے پاس ورڈ درج کریں۔",
+                continue_btn: "Continue",
+                cancel_btn: "Cancel",
+                admin_sub: "یہاں سے آرڈرز کی فائلیں اپ لوڈ کریں۔",
+                admin_orders_title: "یوزر ورک ریکویسٹس (فائل اپ لوڈ)",
+                back_user_btn: "واپس یوزر ویو میں جائیں",
+                lock_btn: "Lock / Logout",
+                err_fields: "براہ کرم نام، Gmail اور پاس ورڈ تینوں درج کریں۔",
+                err_gmail_domain: "درست @gmail.com ایڈریس درج کریں۔",
+                err_gmail_len: "Gmail ID 8 سے 16 حروف کے درمیان ہونی چاہیے۔",
+                err_wrong_pass: "اس Gmail کے لیے پاس ورڈ غلط ہے! وہی پاس ورڈ درج کریں۔",
+                info_existing_gmail: "یہ Gmail پہلے سے محفوظ ہے — دوبارہ لاگ ان کے لیے پرانا پاس ورڈ درج کریں۔"
+            },
+            ar: {
+                lang_label: "Language",
+                login_subtitle: "إنشاء حساب / تسجيل الدخول",
+                name_label: "الاسم:",
+                name_placeholder: "اكتب اسمك",
+                email_label: "Gmail:",
+                email_hint: "يجب أن يكون اسم Gmail بين 8 و16 حرفًا (@gmail.com فقط).",
+                password_label: "كلمة المرور:",
+                pass_placeholder: "أدخل كلمة المرور",
+                done_btn: "Done",
+                saved_gmail_label: "حسابات Gmail المحفوظة:",
+                welcome_prefix: "أهلاً بك،",
+                welcome_sub: "مرحبًا بك في منصتنا الرقمية.",
+                start_btn: "Start",
+                features_heading: "ماذا يمكن لموقعنا أن يفعل:",
+                feat_1_title: "1. Coding:",
+                feat_1_desc: "مواقع إلكترونية، HTML وحلول برمجية مخصصة.",
+                feat_2_title: "2. Logo Design:",
+                feat_2_desc: "تصميم شعارات وبنرات وصور مصغرة.",
+                feat_3_title: "3. Video Generation:",
+                feat_3_desc: "إنشاء Reels وShorts وفيديوهات AI.",
+                feat_4_title: "4. Photo Generation:",
+                feat_4_desc: "صور AI مخصصة وتعديل الصور.",
+                work_heading: "أرسل طلب عملك",
+                services_avail: "جميع الخدمات متاحة",
+                service_select_label: "اختر الخدمة:",
+                desc_label: "الوصف:",
+                desc_placeholder: "اكتب متطلباتك بالتفصيل...",
+                submit_req_btn: "Submit Request",
+                orders_heading: "طلباتك والتحميلات:",
+                menu_title: "القائمة",
+                nav_home: "الرئيسية",
+                nav_work: "طلب عمل / لوحة التحكم",
+                nav_wa: "مساعدة WhatsApp",
+                nav_logout: "تسجيل الخروج",
+                contact_title: "تواصل معنا:",
+                search_placeholder: "ابحث (Coding, Logo, Video, Photo)...",
+                ad_btn: "Ad • Welcome",
+                admin_modal_title: "Welcome",
+                admin_modal_desc: "أدخل كلمة المرور للمتابعة.",
+                continue_btn: "Continue",
+                cancel_btn: "Cancel",
+                admin_sub: "ارفع ملفات الطلبات المكتملة من هنا.",
+                admin_orders_title: "طلبات عمل المستخدمين (رفع ملف)",
+                back_user_btn: "العودة إلى عرض المستخدم",
+                lock_btn: "Lock / Logout",
+                err_fields: "يرجى إدخال الاسم وGmail وكلمة المرور.",
+                err_gmail_domain: "يرجى إدخال عنوان @gmail.com صالح.",
+                err_gmail_len: "يجب أن يكون طول Gmail بين 8 و16 حرفًا.",
+                err_wrong_pass: "كلمة المرور غير صحيحة لهذا البريد! أدخل كلمة المرور المحفوظة.",
+                info_existing_gmail: "هذا Gmail محفوظ مسبقًا — أدخل كلمة المرور الأصلية للدخول."
+            }
+        };
+
+        let currentLang = 'en';
         let currentUser = JSON.parse(localStorage.getItem('mk_user')) || null;
-        let payments = JSON.parse(localStorage.getItem('mk_payments')) || [];
+        let usersVault = JSON.parse(localStorage.getItem('mk_users_vault')) || {};
         let orders = JSON.parse(localStorage.getItem('mk_orders')) || [];
-        let codeLogs = JSON.parse(localStorage.getItem('mk_code_logs')) || [];
         let isAdminAuthenticated = sessionStorage.getItem('mk_admin_auth') === '1';
-        let timerInterval = null;
 
         let touchStartX = 0;
         document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
@@ -411,10 +667,118 @@
             }
         });
 
+        document.addEventListener('click', () => {
+            const menu = document.getElementById('lang-menu');
+            if (menu) menu.classList.add('hidden');
+        });
+
+        function buildLanguageSelectors() {
+            const menu = document.getElementById('lang-menu');
+            const loginSelect = document.getElementById('login-lang-select');
+
+            menu.innerHTML = WORLD_LANGUAGES.map(l =>
+                `<button type="button" data-lang="${l.code}" onclick="setLanguage('${l.code}')">${l.name}</button>`
+            ).join('');
+
+            loginSelect.innerHTML = WORLD_LANGUAGES.map(l =>
+                `<option value="${l.code}">${l.name}</option>`
+            ).join('');
+        }
+
         window.onload = function() {
+            buildLanguageSelectors();
+            setLanguage('en');
+            renderSavedAccounts();
             if (currentUser) initLoggedInUser();
             if (isAdminAuthenticated) renderAdminData();
         };
+
+        function t(key) {
+            return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+        }
+
+        function toggleLangMenu(e) {
+            e.stopPropagation();
+            document.getElementById('lang-menu').classList.toggle('hidden');
+        }
+
+        function setLanguage(lang) {
+            const meta = WORLD_LANGUAGES.find(l => l.code === lang) || WORLD_LANGUAGES[0];
+            currentLang = meta.code;
+
+            document.documentElement.lang = meta.code === 'hinglish' ? 'hi' : meta.code;
+            document.documentElement.dir = meta.rtl ? 'rtl' : 'ltr';
+
+            const loginSelect = document.getElementById('login-lang-select');
+            if (loginSelect) loginSelect.value = meta.code;
+
+            document.querySelectorAll('#lang-menu button').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === meta.code);
+            });
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                el.textContent = t(el.dataset.i18n);
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                el.placeholder = t(el.dataset.i18nPlaceholder);
+            });
+        }
+
+        function showLoginMessage(text, isInfo = false) {
+            const box = document.getElementById('login-auth-msg');
+            box.textContent = text;
+            box.classList.toggle('info', isInfo);
+            box.classList.remove('hidden');
+        }
+
+        function clearLoginMessage() {
+            document.getElementById('login-auth-msg').classList.add('hidden');
+        }
+
+        function normalizeGmail(email) {
+            return email.trim().toLowerCase();
+        }
+
+        function onEmailInputChange() {
+            const email = normalizeGmail(document.getElementById('user-email').value);
+            if (!email) {
+                clearLoginMessage();
+                return;
+            }
+            if (usersVault[email]) {
+                if (usersVault[email].name) {
+                    document.getElementById('user-name').value = usersVault[email].name;
+                }
+                showLoginMessage(t('info_existing_gmail'), true);
+            } else {
+                clearLoginMessage();
+            }
+        }
+
+        function renderSavedAccounts() {
+            const emails = Object.keys(usersVault);
+            const box = document.getElementById('saved-accounts-box');
+            const list = document.getElementById('saved-accounts-list');
+            if (!emails.length) {
+                box.classList.add('hidden');
+                return;
+            }
+            box.classList.remove('hidden');
+            list.innerHTML = emails.map(em => {
+                const safe = em.replace(/'/g, "&#39;");
+                return `<button type="button" class="saved-chip" onclick="selectSavedGmail('${safe}')">${em}</button>`;
+            }).join('');
+        }
+
+        function selectSavedGmail(email) {
+            document.getElementById('user-email').value = email;
+            if (usersVault[email] && usersVault[email].name) {
+                document.getElementById('user-name').value = usersVault[email].name;
+            }
+            document.getElementById('user-pass').value = "";
+            showLoginMessage(t('info_existing_gmail'), true);
+            document.getElementById('user-pass').focus();
+        }
 
         // --- ADMIN PASSWORD LOCK ---
         function openAdminModal() {
@@ -439,7 +803,7 @@
                 renderAdminData();
                 showSection('admin-section');
             } else {
-                errBox.innerText = "Galat Admin Password! Dobara try karein.";
+                errBox.innerText = "Galat Password! Dobara try karein.";
                 errBox.classList.remove('hidden');
             }
         }
@@ -454,22 +818,44 @@
             exitAdminView();
         }
 
-        // --- 1. LOGIN LOGIC ---
+        // --- 1. LOGIN LOGIC (Gmail 8-16 + Saved + Password Lock) ---
         function handleLogin() {
             const name = document.getElementById('user-name').value.trim();
-            const email = document.getElementById('user-email').value.trim();
-            const pass = document.getElementById('user-pass').value.trim();
+            const email = normalizeGmail(document.getElementById('user-email').value);
+            const pass = document.getElementById('user-pass').value;
 
             if (!name || !email || !pass) {
-                alert("Kripya Naam, Gmail aur Password teeno bharein!");
+                showLoginMessage(t('err_fields'), false);
                 return;
             }
 
-            currentUser = {
-                name: name, email: email, pass: pass,
-                isFreeCode: false, expiryTime: null, allowedServices: []
-            };
+            if (!email.endsWith('@gmail.com')) {
+                showLoginMessage(t('err_gmail_domain'), false);
+                return;
+            }
+
+            const localPart = email.split('@')[0];
+            if (localPart.length < 8 || localPart.length > 16) {
+                showLoginMessage(t('err_gmail_len'), false);
+                return;
+            }
+
+            if (usersVault[email]) {
+                if (usersVault[email].pass !== pass) {
+                    showLoginMessage(t('err_wrong_pass'), false);
+                    return;
+                }
+                usersVault[email].name = name;
+            } else {
+                usersVault[email] = { name: name, pass: pass };
+            }
+
+            localStorage.setItem('mk_users_vault', JSON.stringify(usersVault));
+            renderSavedAccounts();
+
+            currentUser = { name: name, email: email };
             saveUser();
+            clearLoginMessage();
             initLoggedInUser();
         }
 
@@ -478,12 +864,9 @@
             document.getElementById('main-header').classList.remove('hidden');
             document.getElementById('display-name').innerText = currentUser.name;
             showSection('home-section');
-            startSessionTimer();
-            checkPaymentStatus();
         }
 
         function logoutUser() {
-            clearInterval(timerInterval);
             localStorage.removeItem('mk_user');
             currentUser = null;
             location.reload();
@@ -503,12 +886,11 @@
                 openAdminModal();
                 return;
             }
-            ['login-section', 'home-section', 'sub-section', 'work-section', 'admin-section'].forEach(id => {
+            ['login-section', 'home-section', 'work-section', 'admin-section'].forEach(id => {
                 document.getElementById(id).classList.add('hidden');
             });
             document.getElementById(sectionId).classList.remove('hidden');
             if (sectionId === 'work-section') renderUserWorkSection();
-            if (sectionId === 'sub-section') checkPaymentStatus();
             if (sectionId === 'admin-section') renderAdminData();
         }
 
@@ -549,182 +931,9 @@
             }
         }
 
-        function togglePaymentBox() {
-            document.getElementById('payment-details').classList.toggle('hidden');
-            checkPaymentStatus();
-        }
-
-        function copyUpiId() {
-            const upiId = document.getElementById('upi-id-text').innerText.trim();
-            const btn = document.getElementById('copy-upi-btn');
-
-            const onSuccess = () => {
-                btn.innerText = "Copied!";
-                btn.classList.add('copied');
-                setTimeout(() => {
-                    btn.innerText = "Copy UPI";
-                    btn.classList.remove('copied');
-                }, 2000);
-            };
-
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(upiId).then(onSuccess).catch(() => fallbackCopy(upiId, onSuccess));
-            } else {
-                fallbackCopy(upiId, onSuccess);
-            }
-        }
-
-        function fallbackCopy(text, onSuccess) {
-            const temp = document.createElement('textarea');
-            temp.value = text;
-            temp.style.position = 'fixed';
-            temp.style.opacity = '0';
-            document.body.appendChild(temp);
-            temp.select();
-            try {
-                document.execCommand('copy');
-                onSuccess();
-            } catch (e) {
-                alert("UPI ID: " + text);
-            }
-            document.body.removeChild(temp);
-        }
-
-        function applyPromoCode() {
-            const code = document.getElementById('promo-code').value.trim();
-            if (code === "mk16") {
-                currentUser.isFreeCode = true;
-                currentUser.expiryTime = null;
-                currentUser.allowedServices = [...allServices];
-                saveUser();
-
-                const now = new Date();
-                codeLogs.push({
-                    name: currentUser.name,
-                    email: currentUser.email,
-                    date: now.toLocaleDateString('en-IN'),
-                    time: now.toLocaleTimeString('en-IN')
-                });
-                localStorage.setItem('mk_code_logs', JSON.stringify(codeLogs));
-
-                alert("Code Verified! Aapke liye sabhi features bina permission aur timer ke unlock ho gaye hain.");
-                showSection('work-section');
-            } else {
-                alert("Galat code! Kripya sahi code dalein ya Pay Now par click karein.");
-            }
-        }
-
-        function submitPayment() {
-            const plan = document.getElementById('plan-select').value;
-            const utr = document.getElementById('utr-input').value.trim() || "Paid via UPI (No UTR entered)";
-            const newPayment = {
-                id: Date.now(),
-                userName: currentUser.name,
-                userEmail: currentUser.email,
-                plan: plan,
-                utr: utr,
-                status: 'pending',
-                issue: '',
-                allowedServices: []
-            };
-
-            payments.push(newPayment);
-            localStorage.setItem('mk_payments', JSON.stringify(payments));
-            checkPaymentStatus();
-            alert("Aapka request Admin ko bhej diya gaya hai! Abhi status 'Processing' hai.");
-        }
-
-        function checkPaymentStatus() {
-            if (!currentUser) return;
-            const statusDiv = document.getElementById('payment-status-msg');
-            const doneBtnContainer = document.getElementById('done-btn-container');
-            const userPayments = payments.filter(p => p.userEmail === currentUser.email);
-            const latest = userPayments[userPayments.length - 1];
-
-            if (!latest) {
-                statusDiv.innerHTML = "";
-                doneBtnContainer.innerHTML = `<button class="btn btn-success" onclick="submitPayment()">Done</button>`;
-                return;
-            }
-
-            if (latest.status === 'pending') {
-                doneBtnContainer.innerHTML = `<button class="btn btn-processing" disabled>&#9203; Processing...</button>`;
-                statusDiv.innerHTML = `<div class="timer-bar">Status: Processing... Admin ke permission ka intezar hai.</div>`;
-            } else if (latest.status === 'rejected') {
-                doneBtnContainer.innerHTML = `<button class="btn btn-success" onclick="submitPayment()">Done (Firse Bhejein)</button>`;
-                statusDiv.innerHTML = `<div style="background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #fecaca; padding: 12px; border-radius: 10px;">
-                    <strong>Payment Issue / Rejected!</strong><br>
-                    Admin Message: ${latest.issue}<br>
-                    <small>Sahi details daal kar firse Done button dabayein.</small>
-                </div>`;
-            } else if (latest.status === 'approved') {
-                doneBtnContainer.innerHTML = `<button class="btn btn-success" onclick="showSection('work-section')">Aage Badhein</button>`;
-                statusDiv.innerHTML = `<div style="background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; color: #a7f3d0; padding: 12px; border-radius: 10px;">
-                    <strong>Payment Approved!</strong> Admin ne aapko permission de di hai.<br>
-                    <button class="btn btn-success" style="margin-top: 10px;" onclick="showSection('work-section')">Aage Badhein (Kaam Bhejein)</button>
-                </div>`;
-            }
-        }
-
-        function checkAccessAndOpenWork() {
-            if (currentUser.isFreeCode || (currentUser.expiryTime && Date.now() < currentUser.expiryTime)) {
-                showSection('work-section');
-            } else {
-                alert("Pehle Payment karke Admin ki permission lein ya valid code dalein!");
-                showSection('sub-section');
-            }
-        }
-
-        function startSessionTimer() {
-            clearInterval(timerInterval);
-            if (currentUser.isFreeCode || !currentUser.expiryTime) {
-                document.getElementById('user-timer-display').classList.add('hidden');
-                document.getElementById('work-timer-display').classList.add('hidden');
-                return;
-            }
-
-            timerInterval = setInterval(() => {
-                const diff = currentUser.expiryTime - Date.now();
-                if (diff <= 0) {
-                    clearInterval(timerInterval);
-                    alert("Aapka time khatam ho gaya hai! Dubara use karne ke liye fir se payment karein.");
-                    currentUser.expiryTime = null;
-                    currentUser.allowedServices = [];
-                    saveUser();
-                    logoutUser();
-                } else {
-                    const mins = Math.floor(diff / 60000);
-                    const secs = Math.floor((diff % 60000) / 1000);
-                    const text = `Remaining Time: ${mins}m ${secs}s`;
-                    const t1 = document.getElementById('user-timer-display');
-                    const t2 = document.getElementById('work-timer-display');
-                    t1.innerText = text; t1.classList.remove('hidden');
-                    t2.innerText = text; t2.classList.remove('hidden');
-                }
-            }, 1000);
-        }
-
         function renderUserWorkSection() {
-            const badge = document.getElementById('access-type-badge');
             const select = document.getElementById('user-service-select');
-            const notForYouAlert = document.getElementById('not-for-you-alert');
-            notForYouAlert.classList.add('hidden');
-            select.innerHTML = "";
-
-            if (currentUser.isFreeCode) {
-                badge.innerText = "VIP Free Access (Code: mk16) - Sabhi Services Available";
-                allServices.forEach(s => {
-                    select.innerHTML += `<option value="${s}">${s}</option>`;
-                });
-            } else if (currentUser.expiryTime && Date.now() < currentUser.expiryTime) {
-                badge.innerText = "Paid Access Active - Sirf Admin dwara chuni gayi services dikh rahi hain.";
-                currentUser.allowedServices.forEach(s => {
-                    select.innerHTML += `<option value="${s}">${s}</option>`;
-                });
-            } else {
-                showSection('sub-section');
-                return;
-            }
+            select.innerHTML = allServices.map(s => `<option value="${s}">${s}</option>`).join('');
 
             const listDiv = document.getElementById('user-orders-list');
             const myOrders = orders.filter(o => o.userEmail === currentUser.email);
@@ -749,27 +958,11 @@
         function submitWorkRequest() {
             const service = document.getElementById('user-service-select').value;
             const desc = document.getElementById('work-desc').value.trim();
-            const notForYouAlert = document.getElementById('not-for-you-alert');
 
             if (!service || !desc) {
                 alert("Kripya service select karein aur description likhein!");
                 return;
             }
-
-            if (!currentUser.isFreeCode) {
-                const descLower = desc.toLowerCase();
-                const forbiddenService = allServices.find(s => 
-                    !currentUser.allowedServices.includes(s) && 
-                    descLower.includes(s.toLowerCase().split(' ')[0])
-                );
-
-                if (forbiddenService || !currentUser.allowedServices.includes(service)) {
-                    notForYouAlert.classList.remove('hidden');
-                    return;
-                }
-            }
-
-            notForYouAlert.classList.add('hidden');
 
             const newOrder = {
                 id: Date.now(),
@@ -800,47 +993,6 @@
         function renderAdminData() {
             if (!isAdminAuthenticated) return;
 
-            document.getElementById('code-usage-count').innerText = codeLogs.length;
-            document.getElementById('code-users-list').innerHTML = codeLogs.map(c => 
-                `<li><strong>${c.name}</strong> | Gmail: ${c.email} | Kab: ${c.date} (${c.time})</li>`
-            ).join('') || "<li>Abhi tak kisi ne mk16 code use nahi kiya.</li>";
-
-            const payDiv = document.getElementById('admin-payments-list');
-            if (payments.length === 0) {
-                payDiv.innerHTML = "<p style='font-size: 14px; color: #94a3b8;'>Koi payment request nahi hai.</p>";
-            } else {
-                payDiv.innerHTML = payments.map((p, index) => `
-                    <div style="background: rgba(255,255,255,0.06); padding: 14px; border-radius: 10px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.1);">
-                        <strong>User:</strong> ${p.userName} (${p.userEmail})<br>
-                        <strong>Plan:</strong> ${p.plan || 'Not specified'}<br>
-                        <strong>UTR / Details:</strong> ${p.utr}<br>
-                        <strong>Status:</strong> <span class="badge badge-${p.status}">${p.status.toUpperCase()}</span>
-                        
-                        ${p.status === 'pending' ? `
-                            <div style="margin-top: 12px; background: rgba(15,23,42,0.8); padding: 12px; border-radius: 8px;">
-                                <label style="font-size: 13px; color: #38bdf8;">1. Time Set Karein (Minutes me):</label>
-                                <input type="number" id="time-set-${index}" value="30" min="1" style="padding: 8px; margin: 4px 0 10px;">
-                                
-                                <label style="font-size: 13px; color: #38bdf8;">2. User Kya-Kya Use Kar Payega (Tick Karein):</label>
-                                <div class="checkbox-group" id="services-chk-${index}">
-                                    ${allServices.map(s => `<label><input type="checkbox" value="${s}"> ${s}</label>`).join('')}
-                                </div>
-
-                                <div style="display: flex; gap: 10px; margin-top: 12px;">
-                                    <button class="btn btn-success" onclick="approvePayment(${index})">Haa (Approve)</button>
-                                    <button class="btn btn-danger" onclick="showRejectBox(${index})">Nahi (Issue Likhein)</button>
-                                </div>
-
-                                <div id="reject-box-${index}" class="hidden" style="margin-top: 10px;">
-                                    <input type="text" id="reject-reason-${index}" placeholder="Issue likhein (kyu reject kiya)...">
-                                    <button class="btn btn-danger" onclick="rejectPayment(${index})">Issue Bhejein</button>
-                                </div>
-                            </div>
-                        ` : ''}
-                    </div>
-                `).join('');
-            }
-
             const ordDiv = document.getElementById('admin-orders-list');
             if (orders.length === 0) {
                 ordDiv.innerHTML = "<p style='font-size: 14px; color: #94a3b8;'>Koi work request nahi aayi hai.</p>";
@@ -860,49 +1012,6 @@
                     </div>
                 `).join('');
             }
-        }
-
-        function approvePayment(index) {
-            const mins = parseInt(document.getElementById(`time-set-${index}`).value) || 30;
-            const checkboxes = document.querySelectorAll(`#services-chk-${index} input:checked`);
-            const selectedServices = Array.from(checkboxes).map(cb => cb.value);
-
-            if (selectedServices.length === 0) {
-                alert("Kam se kam ek service select karein!");
-                return;
-            }
-
-            payments[index].status = 'approved';
-            payments[index].allowedServices = selectedServices;
-            localStorage.setItem('mk_payments', JSON.stringify(payments));
-
-            if (currentUser && currentUser.email === payments[index].userEmail) {
-                currentUser.isFreeCode = false;
-                currentUser.expiryTime = Date.now() + (mins * 60 * 1000);
-                currentUser.allowedServices = selectedServices;
-                saveUser();
-                startSessionTimer();
-            }
-
-            alert(`Approved! User ko sirf (${selectedServices.join(', ')}) ka option dikhega.`);
-            renderAdminData();
-        }
-
-        function showRejectBox(index) {
-            document.getElementById(`reject-box-${index}`).classList.remove('hidden');
-        }
-
-        function rejectPayment(index) {
-            const reason = document.getElementById(`reject-reason-${index}`).value.trim();
-            if (!reason) {
-                alert("Kripya issue likhein!");
-                return;
-            }
-            payments[index].status = 'rejected';
-            payments[index].issue = reason;
-            localStorage.setItem('mk_payments', JSON.stringify(payments));
-            alert("Issue user ko bhej diya gaya hai aur unka Done button wapis aa gaya hai.");
-            renderAdminData();
         }
 
         function uploadCompletedWork(index) {
